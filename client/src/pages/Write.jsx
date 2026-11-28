@@ -92,7 +92,7 @@ const Write = () => {
           value={title}
           placeholder="Title"
           onChange={(e) => setTitle(e.target.value)}
-          className="text-3xl font-bold outline-none border-b border-slate-200 dark:border-slate-700 pb-3 placeholder:text-slate-300 dark:placeholder:text-slate-600"
+          className="font-serif text-3xl font-bold outline-none bg-transparent border-b border-stone-200 dark:border-stone-700 pb-3 placeholder:text-stone-300 dark:placeholder:text-stone-600"
         />
         <div className="min-h-[420px]">
           <ReactQuill theme="snow" value={content} onChange={setContent} className="h-[350px] mb-12" />
@@ -100,9 +100,9 @@ const Write = () => {
       </div>
 
       <div className="flex flex-col gap-6">
-        <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-lg p-4 flex flex-col gap-3 shadow-sm">
+        <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-lg p-4 flex flex-col gap-3 shadow-sm">
           <h2 className="font-semibold text-lg">Publish</h2>
-          <span className="text-sm text-slate-500 dark:text-slate-400">
+          <span className="text-sm text-stone-500 dark:text-stone-400">
             <b>Status:</b> {isEditing ? state.status : "Draft"}
           </span>
 
@@ -129,7 +129,7 @@ const Write = () => {
             <button
               disabled={saving}
               onClick={() => save("draft")}
-              className="flex-1 border border-slate-300 dark:border-slate-600 rounded-md py-2 text-sm hover:bg-slate-50 dark:hover:bg-slate-900 disabled:opacity-50"
+              className="flex-1 border border-stone-300 dark:border-stone-600 rounded-md py-2 text-sm hover:bg-stone-50 dark:hover:bg-stone-900 disabled:opacity-50"
             >
               Save as draft
             </button>
@@ -143,7 +143,7 @@ const Write = () => {
           </div>
         </div>
 
-        <div className="bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-lg p-4 flex flex-col gap-2 shadow-sm">
+        <div className="bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-lg p-4 flex flex-col gap-2 shadow-sm">
           <h2 className="font-semibold text-lg">Category</h2>
           {categories.map((c) => (
             <label key={c.id} className="flex items-center gap-2 text-sm cursor-pointer">

@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from 'react'
 import axios from 'axios'
 import { AuthContext } from '../context/authContext'
+import { HeartIcon, BookmarkIcon } from './Icons'
 
 const PostActions = ({ postId }) => {
   const { currentUser } = useContext(AuthContext)
@@ -54,10 +55,10 @@ const PostActions = ({ postId }) => {
         disabled={!currentUser}
         title={currentUser ? "" : "Log in to like"}
         className={`flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full border transition disabled:opacity-50 disabled:cursor-not-allowed ${
-          liked ? "bg-red-50 dark:bg-red-950 border-red-300 dark:border-red-800 text-red-600 dark:text-red-400" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900"
+          liked ? "bg-red-50 dark:bg-red-950 border-red-300 dark:border-red-800 text-red-600 dark:text-red-400" : "border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-900"
         }`}
       >
-        <span>{liked ? "♥" : "♡"}</span> {likeCount}
+        <HeartIcon filled={liked} className="w-4 h-4" /> {likeCount}
       </button>
 
       <button
@@ -65,10 +66,10 @@ const PostActions = ({ postId }) => {
         disabled={!currentUser}
         title={currentUser ? "" : "Log in to bookmark"}
         className={`flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full border transition disabled:opacity-50 disabled:cursor-not-allowed ${
-          bookmarked ? "bg-brand-50 dark:bg-brand-950 border-brand-300 dark:border-brand-800 text-brand-600 dark:text-brand-400" : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900"
+          bookmarked ? "bg-brand-50 dark:bg-brand-950 border-brand-300 dark:border-brand-800 text-brand-600 dark:text-brand-400" : "border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-900"
         }`}
       >
-        {bookmarked ? "🔖 Saved" : "🔖 Save"}
+        <BookmarkIcon filled={bookmarked} className="w-4 h-4" /> {bookmarked ? "Saved" : "Save"}
       </button>
     </div>
   )

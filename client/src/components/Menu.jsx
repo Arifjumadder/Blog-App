@@ -24,8 +24,8 @@ const Menu = ({ catSlug, excludeId }) => {
   if (!posts.length) return null
 
   return (
-    <div className="flex flex-col gap-4 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-xl shadow-sm p-4 h-fit">
-      <h2 className="font-semibold text-lg">Related posts</h2>
+    <div className="flex flex-col gap-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl shadow-sm p-4 h-fit">
+      <h2 className="font-semibold text-lg border-l-4 border-brand-500 pl-3">Related posts</h2>
       {posts.map((post) => (
         <Link
           to={`/post/${post.slug}`}

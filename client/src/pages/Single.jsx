@@ -45,21 +45,21 @@ const Single = () => {
 
   if (notFound) {
     return (
-      <div className="max-w-3xl mx-auto px-4 py-16 text-center text-slate-500 dark:text-slate-400">
+      <div className="max-w-3xl mx-auto px-4 py-16 text-center text-stone-500 dark:text-stone-400">
         Post not found (it may have been removed, or is still a draft).
       </div>
     )
   }
 
   if (!post) {
-    return <div className="max-w-3xl mx-auto px-4 py-16 text-center text-slate-400 dark:text-slate-500">Loading…</div>
+    return <div className="max-w-3xl mx-auto px-4 py-16 text-center text-stone-400 dark:text-stone-500">Loading…</div>
   }
 
   const isOwner = currentUser?.id === post.uid
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-10">
-      <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-2xl shadow-sm p-5 md:p-8 min-w-0">
         {post.status === "draft" && (
           <span className="w-fit text-xs font-semibold uppercase tracking-wide bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400 px-2.5 py-1 rounded-full">
             Draft — only visible to you
@@ -73,15 +73,19 @@ const Single = () => {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Link to={`/profile/${post.username}`}>
-              {post.userImg && (
+              {post.userImg ? (
                 <img src={post.userImg} alt="" className="w-10 h-10 rounded-full object-cover" />
+              ) : (
+                <span className="w-10 h-10 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-800 dark:text-brand-200 flex items-center justify-center font-semibold">
+                  {post.username?.[0]?.toUpperCase()}
+                </span>
               )}
             </Link>
             <div>
               <Link to={`/profile/${post.username}`} className="font-medium block hover:text-brand-600 dark:hover:text-brand-400">
                 {post.username}
               </Link>
-              <p className="text-xs text-slate-400 dark:text-slate-500">Posted {moment(post.created_at).fromNow()}</p>
+              <p className="text-xs text-stone-400 dark:text-stone-500">Posted {moment(post.created_at).fromNow()}</p>
             </div>
           </div>
 
@@ -97,9 +101,9 @@ const Single = () => {
           )}
         </div>
 
-        <h1 className="text-3xl font-bold">{post.title}</h1>
+        <h1 className="font-serif text-3xl md:text-4xl font-bold leading-tight">{post.title}</h1>
         <PostActions postId={post.id} />
-        <div className="prose max-w-none text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">
+        <div className="prose max-w-none text-stone-700 dark:text-stone-300 leading-relaxed whitespace-pre-line">
           {getText(post.desc)}
         </div>
 
